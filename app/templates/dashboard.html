@@ -140,9 +140,9 @@
       <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
     <form class="body" id="form">
       <label>Subject<input id="subject" autocomplete="off"></label>
-      <label>Email body<textarea id="body" required></textarea></label>
+      <label>Email body<textarea id="body"></textarea></label>
       <div class="actions">
-        <button class="btn btn--primary" type="submit" id="go">Process email</button>
+        <button class="btn btn--primary" type="submit" id="go" disabled>Process email</button>
         <span class="hint" id="samples-hint" hidden>or load a sample:</span>
         <span class="actions" id="samples"></span>
       </div>
@@ -185,8 +185,11 @@ $('form').addEventListener('submit', async e => {
     $('subject').value = ''; $('body').value = '';   // only once it is safely queued
   } catch (x) {
     $('form-err').textContent = x.message === 'Failed to fetch' ? 'Could not reach the server. Your email is still here: try again.' : x.message;
-  } finally { $('go').disabled = false; $('go').textContent = 'Process email'; refresh(); }
+  } finally { $('go').textContent = 'Process email'; syncGo(); refresh(); }
 });
+// No browser "Please fill out this field" popup: the button is simply off until there is a body.
+const syncGo = () => { $('go').disabled = !$('body').value.trim(); };
+$('body').addEventListener('input', syncGo);
 
 // The scheduler writes one short reason per line. Older items hold a paragraph: break it at
 // sentences and at ", which / , so / , and" so it still skims.
@@ -300,7 +303,7 @@ async function init() {
     for (const [name, e] of Object.entries(samples)) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'btn btn--sm'; b.textContent = name.replace(/_/g, ' ').replace(/^judge /, '');
-      b.onclick = () => { $('subject').value = e.subject; $('body').value = e.body; $('body').focus(); };
+      b.onclick = () => { $('subject').value = e.subject; $('body').value = e.body; syncGo(); $('body').focus(); };
       $('samples').appendChild(b);
     }
     $('samples-hint').hidden = !Object.keys(samples).length;
