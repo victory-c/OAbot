@@ -85,7 +85,7 @@ class OaPings(unittest.TestCase):
 
     def test_non_oa_failure_has_no_oa_ping(self):
         self.fail_slot()
-        self.run_email(kind="interview_scheduled", company="Pear VC",
+        self.run_email(kind="interview_scheduled", company="Northwind Labs",
                        interview_start=(_now() + timedelta(days=2)).isoformat())
         self.assertFalse(any("OA" in m for m in self.sent))
 

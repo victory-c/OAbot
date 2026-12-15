@@ -6,7 +6,7 @@
 
 Built at Hack With Claude (UC Berkeley, Nov 13 2026). Track 01: Agents in Action.
 
-**Demoing? Read [DEMO.md](DEMO.md):** script, checklist, fallbacks, judge Q&A.
+**Demoing? Read [DEMO.md](DEMO.md):** script, checklist, fallbacks, Q&A.
 
 Students miss online assessments (OAs) and walk into interviews unprepared, not because they
 can't do them but because deciding *when* costs mental energy they don't have. Hire Me Maybe watches
@@ -36,8 +36,7 @@ deadlines, and blocks are saved locally. Everything Claude does is real.
 On the dashboard: one card per email (what it is, the block, the *why*, the prep doc link or
 reply draft), and a **This week** strip showing your calendar, coursework deadlines and Hire Me Maybe's blocks.
 
-Samples: `samples/*_email.txt`, one interview email per hackathon judge (`samples/judges/`) and the edge cases in
-`samples/tricky/` are the sample buttons. From a terminal: `sh samples/judges/send.sh <name>` (no name lists them).
+Samples: `samples/*_email.txt` and the edge cases in `samples/tricky/` are the sample buttons. The people in them are made up.
 
 A second email about the same OA or interview shows as a quiet **Reminder** card and does not add a block.
 Set `OABOT_DEDUPE=0` in `.env` to switch that off. Clear the dashboard with `python -m app.db reset`.
@@ -81,9 +80,9 @@ Paste box ────────┘   (Claude: what       interview ─> resea
 | `app/templates/`, `app/main.py`, `samples/` | Dashboard, API routes, sample emails, demo | Victor |
 | `app/config.py`, `app/llm.py` | Settings from `.env`, the shared Claude client | shared |
 
-Prep docs for known interviewers are served from a cache in `samples/prep_cache/` (keyed on
-company + first interviewer), so they appear instantly; everyone else is researched live. A cached doc
-is only used with the resume it was written from (`samples/prep_cache/resumes.json`), since its answer
+Prep docs you save with `--save-cache` are served from `data/prep_cache/` (keyed on company + first
+interviewer), so they appear instantly; everyone else is researched live. They quote your resume, so the folder is git-ignored. A cached doc
+is only used with the resume it was written from (`data/prep_cache/resumes.json`), since its answer
 plans name resume items; with any other resume that interviewer is researched live too.
 You can also run the researcher on its own: `python -m app.researcher --help`.
 
@@ -94,16 +93,16 @@ prep tied to your actual resume, and drafting the availability reply.
 
 ## Demo
 
-Everything for the judging hour is in **[DEMO.md](DEMO.md)**: the 60-second script and a 30-second
-cut, the judge-personalised prep doc move, the pre-demo checklist, what to do when something
-breaks, and honest answers to the questions judges ask.
+Everything for a live demo is in **[DEMO.md](DEMO.md)**: the 60-second script and a 30-second
+cut, the prep doc move, the pre-demo checklist, what to do when something
+breaks, and honest answers to the common questions.
 
 ## Honest limits
 
 - Never sends email. Availability replies are drafts.
 - Runs on a laptop today, for one user; the same code would run on a server around the clock.
 - Gmail access is read-only. Calendar access reads your events to find free time and only ever creates new ones.
-- Prep docs come from public web pages and can be wrong. The judges' docs were generated ahead of time and cached.
+- Prep docs come from public web pages and can be wrong.
 - No rescheduling if you skip a block.
 
 Full list in [DEMO.md](DEMO.md#honest-limits).

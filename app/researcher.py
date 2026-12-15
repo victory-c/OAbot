@@ -1,14 +1,15 @@
 """Step 3: interview prep. Claude searches the web for the company and the
 interviewer, reads the student's resume, and writes the prep doc.
 
-Known docs are served instantly from samples/prep_cache/<slug>.md (see cache_slug), but only
-when the active resume is the one the doc was written from (samples/prep_cache/resumes.json):
+Saved docs are served instantly from data/prep_cache/<slug>.md (see cache_slug), but only
+when the active resume is the one the doc was written from (data/prep_cache/resumes.json):
 the answer plans name resume items, so another student must get live research instead.
+The cache lives in data/ (git-ignored) because those docs quote the resume: never commit them.
 Every company/person fact in a live doc carries a numbered citation, and the doc ends
 with a "## Sources" list built from the URLs the model actually cited.
 
-CLI:  python -m app.researcher --company "Pear VC" --role "Venture Fellow" \
-          --interviewer "Ajay Kamat" [--save-cache] [--no-cache]
+CLI:  python -m app.researcher --company "Northwind Labs" --role "Software Engineer Intern" \
+          --interviewer "Sam Okafor" [--save-cache] [--no-cache]
 """
 import argparse
 import base64
@@ -24,7 +25,7 @@ import anthropic
 
 from . import config, llm
 
-CACHE_DIR = config.ROOT / "samples" / "prep_cache"
+CACHE_DIR = config.DATA / "prep_cache"
 CACHE_RESUMES = CACHE_DIR / "resumes.json"   # {slug: fingerprint of the resume that doc was written from}
 
 SYSTEM = """You prepare a college student for a job interview. You have web search and the \
@@ -110,7 +111,7 @@ def _search_tool():
 
 
 def cache_slug(company: str, interviewer: str) -> str:
-    """'Pear VC', 'Ajay Kamat' -> 'pear-vc-ajay-kamat'."""
+    """'Northwind Labs', 'Sam Okafor' -> 'northwind-labs-sam-okafor'."""
     return re.sub(r"[^a-z0-9]+", "-", f"{company} {interviewer}".lower()).strip("-")
 
 
@@ -127,7 +128,7 @@ def _words(text: str) -> set:
 
 def _near_match(company: str, interviewers: list[str], email_body: str):
     """Safety net for when the email was read slightly differently from the cache key
-    ('Pear' for 'Pear VC', 'Jay Patel (CTO)' for 'Jay Patel'): a cached doc whose slug
+    ('Northwind' for 'Northwind Labs', 'Sam Okafor (CTO)' for 'Sam Okafor'): a cached doc whose slug
     names the first interviewer and whose every slug word appears in the company,
     interviewer names or email. Returns a path or None."""
     person = _words(interviewers[0]) if interviewers else set()
@@ -318,7 +319,7 @@ def main(argv=None) -> int:
     p.add_argument("--interviewer", action="append", default=[], help="repeat for several interviewers")
     p.add_argument("--start", default="", help="interview start time, if known")
     p.add_argument("--email", default="", help="recruiter email text, if any")
-    p.add_argument("--save-cache", action="store_true", help="research live and write samples/prep_cache/<slug>.md")
+    p.add_argument("--save-cache", action="store_true", help="research live and write data/prep_cache/<slug>.md")
     p.add_argument("--no-cache", action="store_true", help="ignore any cached doc")
     args = p.parse_args(argv)
 
