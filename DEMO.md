@@ -42,7 +42,8 @@ Talk over the wait:
 **0:40 The prep doc move** (details in the next section)
 
 - Send the **interview** sample.
-- Card appears. Click **Read prep doc**. Scroll to **Your interviewer(s)**. The numbered links go to the sources.
+- Card appears. Click **Read prep doc**. Point at the answer plans, which use your own resume,
+  and at **Your interviewer(s)**: the sample person is made up, so it says it cannot identify them instead of guessing.
 
 > "This is the prep doc I would read 20 minutes before the interview."
 
@@ -259,7 +260,7 @@ Each line is scored 1 to 5. Track fit adds up to 2.
 | **Use of Claude** | Four jobs, none of them a chat: extract, choose a time, research, write. Web search and resume reading in one doc. | The *why* line on the card. The prep doc. The "Claude vs code" answer. |
 | **Technical execution** | Email in, calendar block out, end to end, live. Code verifies Claude's slot. | 0:10 to 0:40. Real Gmail and real Calendar if the chips in the header show them connected. |
 | **Demo and storytelling** | One-breath problem, one crisp flow, limits said out loud before being asked. | The close line. |
-| **Creativity** | The prep doc is about the actual interviewer. | The prep doc move. |
+| **Creativity** | The prep doc is written for this interview and your resume. | The prep doc move. |
 | **Track fit: Agents in Action** | It finishes the task: the block is on the calendar and the doc is written. Nobody typed a prompt. | "I just show up." |
 
 ---

@@ -93,7 +93,7 @@ prep tied to your actual resume, and drafting the availability reply.
 
 ## Demo
 
-Everything for the judging hour is in **[DEMO.md](DEMO.md)**: the 60-second script and a 30-second
+Everything for a live demo is in **[DEMO.md](DEMO.md)**: the 60-second script and a 30-second
 cut, the prep doc move, the pre-demo checklist, what to do when something
 breaks, and honest answers to the common questions.
 
