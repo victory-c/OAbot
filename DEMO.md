@@ -2,13 +2,11 @@
 
 (The repo and folder are still called `OAbot`. The product on screen is Hire Me Maybe.)
 
-Judging 4:30 to 5:30 PM. Code freeze 4:15 PM. Live demo only, no slides.
+Live demo only, no slides.
 One person talks. One person drives the laptop. One person holds the phone.
 
-**Talk track per judge, and the jokes: [PITCH.md](PITCH.md).**
-
-Jump to: [60s script](#60-second-script) | [30s cut](#30-second-cut) | [judge move](#the-judge-move) |
-[checklist](#pre-demo-checklist) | [fallbacks](#if-something-breaks) | [Q&A](#questions-judges-will-ask) |
+Jump to: [60s script](#60-second-script) | [30s cut](#30-second-cut) | [prep doc move](#the-prep-doc-move) |
+[checklist](#pre-demo-checklist) | [fallbacks](#if-something-breaks) | [Q&A](#common-questions) |
 [rubric](#how-each-rubric-line-is-earned) | [limits](#honest-limits)
 
 ---
@@ -17,7 +15,7 @@ Jump to: [60s script](#60-second-script) | [30s cut](#30-second-cut) | [judge mo
 
 Dashboard: http://localhost:8000
 
-**0:00 Problem (one breath, Victor)**
+**0:00 Problem (one breath)**
 
 > "I keep missing online assessments, or doing them at the last minute, or walking into
 > interviews without prepping. Not because they are hard. Because I am busy and I never
@@ -41,12 +39,12 @@ Talk over the wait:
 - Point at the orange block in the **This week** strip at the top.
 - If Google is connected: click **See in Calendar**. It is on the real calendar.
 
-**0:40 The judge move** (details in the next section)
+**0:40 The prep doc move** (details in the next section)
 
-- Ask the judge their name. Send their interview email.
+- Send the **interview** sample.
 - Card appears. Click **Read prep doc**. Scroll to **Your interviewer(s)**. The numbered links go to the sources.
 
-> "This is the prep doc I would read 20 minutes before interviewing with you."
+> "This is the prep doc I would read 20 minutes before the interview."
 
 **0:55 Close**
 
@@ -56,73 +54,39 @@ Talk over the wait:
 
 ## 30-second cut
 
-Use when the judge is rushed or a queue is forming. Skip the OA wait.
+Use when time is short. Skip the OA wait.
 
 1. "I miss OAs and skip interview prep because I never decide when to do them. Hire Me Maybe decides for me." (5s)
 2. Point at the **Stripe OA card already on the dashboard** from your warm-up run.
    "This email came in, it blocked this slot, and here is why." Read the *why* line. (10s)
-3. Send the judge's email. Open the prep doc. "And this is my prep doc for interviewing with you." (12s)
+3. Open a prep doc from your warm-up run. "And this is my prep doc for the interview." (12s)
 4. "It never sends email. I just show up." (3s)
 
 ---
 
-## The judge move
-
-Each judge has a ready-made interview email in `samples/judges/`.
-
-| Judge at the table | Company | File / name to use |
-|---|---|---|
-| Jay Patel | VoiceBit | `voicebit-jay-patel` |
-| Ajay Kamat | Pear VC | `pear-vc-ajay-kamat` |
-| Ashtan Jordan | Precursor Ventures | `precursor-ventures-ashtan-jordan` |
-| Ye Wang | EverCurrent | `evercurrent-ye-wang` |
-| Ayush Malhotra | Talkhappi | `talkhappi-ayush-malhotra` |
+## The prep doc move
 
 **When to trigger it:** right after the OA block lands (0:40). Not before. The OA proves the
-agent acts. The prep doc is the moment they remember.
+agent acts. The prep doc is the moment people remember.
 
-**Three ways to send it. Pick one in rehearsal and stick to it.**
-
-1. **Phone (best, needs Gmail green).** Phone person sends that judge's saved draft to the
-   connected inbox. It shows up within about 15 seconds.
-2. **Terminal (fastest).** In the repo folder:
-   ```
-   sh samples/judges/send.sh voicebit-jay-patel
-   ```
-   Run `sh samples/judges/send.sh` with no name to list all five.
-3. **Dashboard button (works with Gmail off).** Open **Paste an email**, click the judge's name
-   under "or load a sample" (for example **Jay Patel (VoiceBit)**), then **Process email**.
-
-**What happens:** Claude reads the email (a few seconds). The prep doc link shows up on the
-card. A prep session gets blocked on the calendar a little later (about 10 more seconds).
-Do not wait for the block. Open the doc as soon as the link appears.
-
-**Say this, honestly, before they ask:**
-
-> "We researched the five judges earlier today, so yours loads from a cache. For anyone
-> else it runs the same web research live, which takes about twenty seconds."
-
-If they want proof it is live: click the **availability** sample button, then **Process email**. It is a made-up
-Ramp email, so nothing is cached: the card shows a drafted reply after about 10 seconds and a
-live-researched prep doc after about 25 (our test run). The interviewer in it is invented, so the
-doc says it could not identify her. Keep talking while it runs.
+Open **Paste an email**, click the **interview** sample, then **Process email** (or send the same text to
+the connected inbox). Claude reads the email in a few seconds, researches the company and interviewer live
+(about 20 seconds), and blocks a prep session on the calendar.
 
 **Careful:**
 
-- The prep doc was written by Claude from public web pages. It can be wrong about a person.
-  Every company and person fact carries a numbered link, and the doc ends with a **Sources** list.
-  If the judge spots an error, say "good catch, that is why it is a starting point, not a script" and move on.
-- If the doc says it could not confidently identify the interviewer, that is the designed
-  behaviour. Say so: "it refuses to guess rather than mix you up with someone else."
-- Do not edit the company or interviewer name in the judge emails. The cache is looked up by them.
-- The cached docs only load with Victor's `data/resume.pdf`: their answer plans cite his resume. On a laptop with
-  another resume (or none) every judge doc is researched live instead, about 20 seconds.
+- The sample company and interviewer are made up, so the doc should say it could not identify the interviewer.
+  That is the designed behaviour: it refuses to guess.
+- To show a full doc, use a real interview email of your own. It was written by Claude from public web pages
+  and can be wrong about a person. Every fact carries a numbered link and the doc ends with a **Sources** list.
+- To have a doc load instantly, save it first: `python -m app.researcher --company ... --role ... --interviewer ... --save-cache`.
+  It goes to `data/prep_cache/`, which git ignores, because it quotes your resume. Do not commit it.
 
 ---
 
 ## Pre-demo checklist
 
-Do this at 4:00 PM. Tick each one.
+Tick each one before you start.
 
 **Server**
 
@@ -133,28 +97,20 @@ Do this at 4:00 PM. Tick each one.
 
 **Resume**
 
-- [ ] `ls data/resume.pdf` shows Victor's resume. (No file means it uses the fake `samples/resume.txt`.)
-
-**Prep cache**
-
-- [ ] `ls samples/prep_cache` shows five `.md` files, one per judge name in the table above.
-- [ ] The demo laptop has Victor's `data/resume.pdf`. With any other resume the cache is skipped (see above).
-- [ ] If one is missing, that judge's doc will be researched live (about 20 seconds, and nobody has checked it). Tell Victor now.
+- [ ] `ls data/resume.pdf` shows your resume. (No file means it uses the fake `samples/resume.txt`.)
 
 **Warm-up run (this is also your safety net)**
 
 - [ ] Clear out cards and blocks left over from testing: stop the server, run
       `.venv/bin/python -m app.db reset`, start the server again. (Old test blocks sit in the past and clutter the strip.)
 - [ ] Click the **oa** sample, **Process email**. Wait for **Scheduled**. Note how many seconds it took.
-- [ ] Send all five judge emails once:
-      `for j in voicebit-jay-patel pear-vc-ajay-kamat precursor-ventures-ashtan-jordan evercurrent-ye-wang talkhappi-ayush-malhotra; do sh samples/judges/send.sh $j; sleep 30; done`
-      (about 3 minutes; the pause stops two prep blocks landing on the same slot)
+- [ ] Send the **interview** sample once.
 - [ ] Every card ends **Scheduled** or **Prep ready**. No red **Error** cards. Open each prep doc once and skim it for anything embarrassing.
 - [ ] Leave these cards on the dashboard. If anything breaks later, you demo from them.
 - [ ] **Sending the same email twice gives a quiet Reminder card, not a new block.** It recognises the
       repeat. So after the warm-up, either reset again (step one above) so the live run is the first
       time each email is seen, or put `OABOT_DEDUPE=0` in `.env` and restart: then every send gets a
-      fresh card and block. A Reminder card for a judge still has the **Read prep doc** button.
+      fresh card and block. An interview Reminder card still has the **Read prep doc** button.
 - [ ] You can also show the reminder on purpose: send the OA twice and say "it knows that is the same
       test, so it does not double-book me."
 - [ ] If Google Calendar is connected, the warm-up puts real blocks on it. Leave them or delete them by hand.
@@ -167,7 +123,7 @@ Do this at 4:00 PM. Tick each one.
 
 **Phone (only if the Gmail chip says watching)**
 
-- [ ] Six drafts saved, addressed to the connected inbox: the Stripe OA (`samples/oa_email.txt`) and the five judge emails.
+- [ ] Two drafts saved, addressed to the connected inbox: the Stripe OA (`samples/oa_email.txt`) and the interview email (`samples/interview_email.txt`).
 - [ ] Send one test email now. It must appear on the dashboard within about 30 seconds.
 - [ ] Mail already in the inbox the first time Gmail was connected is ignored. After that, mail that arrived while the
       server was off is picked up on the next check after it starts.
@@ -180,11 +136,11 @@ Do this at 4:00 PM. Tick each one.
 
 ## If something breaks
 
-Stay calm, keep talking, switch. Never debug in front of a judge.
+Stay calm, keep talking, switch. Never debug in front of the audience.
 
 **Gmail login broken, or the Gmail chip says off**
 
-- Use the paste box or `sh samples/judges/send.sh <name>`. Everything after the inbox is identical.
+- Use the paste box. Everything after the inbox is identical.
 - Say: "Live it watches Gmail. For the demo I will paste the same email in."
 - Calendar chip says mock: blocks still appear on the card and in the **This week** strip, against a
   sample class schedule. Say that it is a sample schedule.
@@ -207,12 +163,12 @@ Stay calm, keep talking, switch. Never debug in front of a judge.
 - Say: "Claude is weighing my class schedule against the deadline right now. While it thinks,
   here is one it finished earlier." Then show a warm-up card and its *why* line.
 - Come back to the live card if it finishes. Point it out: "and there is the live one."
-- Past 60 seconds for an OA: stop waiting, move to the judge move.
+- Past 60 seconds for an OA: stop waiting, move to the prep doc.
 
 **Red error card**
 
 - "The deadline is too close to fit this in. Do it now." means the email's deadline is nearly here. That is the app being honest, not a crash. Use a different sample.
-- Anything else: do not read it out. Scroll to a good card. Check the server terminal after the judge leaves.
+- Anything else: do not read it out. Scroll to a good card. Check the server terminal afterwards.
 
 **Dashboard will not load**
 
@@ -221,7 +177,7 @@ Stay calm, keep talking, switch. Never debug in front of a judge.
 
 ---
 
-## Questions judges will ask
+## Common questions
 
 Keep answers to two sentences. Say "we have not built that" when it is true.
 
@@ -273,8 +229,8 @@ it, asks once more, then falls back to the earliest free slot.
 The classifier is step one. After it, the work branches: block time, or research and write, or
 draft a reply, and each branch ends in something done, not a suggestion.
 
-**Is the research about me accurate? Where did it come from?**
-Public professional web pages only, found by Claude's web search today. Each fact links to its
+**Is the research about the interviewer accurate? Where did it come from?**
+Public professional web pages only, found by Claude's web search. Each fact links to its
 source and the doc ends with a Sources list. It says so when it cannot confidently identify
 someone. It can still be wrong.
 
@@ -284,7 +240,7 @@ month during recruiting season, or a career center buying it for students. We ha
 either.
 
 **How many users?**
-The team. We built it today.
+The team. We built it in a day.
 
 **What is next?**
 1. Host it so it runs around the clock, not on a laptop.
@@ -299,11 +255,11 @@ Each line is scored 1 to 5. Track fit adds up to 2.
 
 | Rubric line | What earns it | Where in the demo |
 |---|---|---|
-| **Impact** | A real problem for a clear group: students in recruiting season who miss OAs and skip prep. Victor's own story. | 0:00 problem line. Do not skip it. |
+| **Impact** | A real problem for a clear group: students in recruiting season who miss OAs and skip prep. A real story of one's own. | 0:00 problem line. Do not skip it. |
 | **Use of Claude** | Four jobs, none of them a chat: extract, choose a time, research, write. Web search and resume reading in one doc. | The *why* line on the card. The prep doc. The "Claude vs code" answer. |
 | **Technical execution** | Email in, calendar block out, end to end, live. Code verifies Claude's slot. | 0:10 to 0:40. Real Gmail and real Calendar if the chips in the header show them connected. |
-| **Demo and storytelling** | One-breath problem, one crisp flow, limits said out loud before being asked. | Saying "yours is cached" unprompted. The close line. |
-| **Creativity** | The prep doc is about the judge standing at the table. | The judge move. |
+| **Demo and storytelling** | One-breath problem, one crisp flow, limits said out loud before being asked. | The close line. |
+| **Creativity** | The prep doc is about the actual interviewer. | The prep doc move. |
 | **Track fit: Agents in Action** | It finishes the task: the block is on the calendar and the doc is written. Nobody typed a prompt. | "I just show up." |
 
 ---
@@ -317,11 +273,11 @@ Say these out loud if asked. Offer one or two unprompted.
 - Checks Gmail every 15 seconds. It skips Promotions and Social, and only acts on mail that arrives after Gmail was first connected.
 - The Google app is in testing mode, so only accounts we added as test users can log in.
 - Without Google login it uses a sample class schedule. Without a bCourses link it uses sample deadlines.
-- The judges' prep docs were generated earlier today from Victor's resume and are served from a cache. Anyone else, or another resume, is researched live, about 20 seconds.
+- Prep docs are researched live, about 20 seconds, unless you saved one earlier.
 - Prep docs come from public web pages and can be wrong or out of date. It will not guess when it cannot identify someone.
 - After an OA block ends it asks "Did you take it?" (Done / Reschedule / Skipped) and pings when an OA is due within 24 hours and not done. It does not do this for interview prep blocks.
 - It tells a reminder from a new OA by the test link and the role. An unusual email can still fool it.
 - It reads the plain-text part of an email. Heavily formatted emails may come through thin.
 - Times assume Pacific time. All-day calendar events are ignored when finding free time.
 - The link to the prep doc inside the calendar event only opens on this laptop.
-- We have no accuracy numbers for the classifier. It was built and tested today on a handful of emails.
+- We have no accuracy numbers for the classifier. It was built and tested in a day on a handful of emails.

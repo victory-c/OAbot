@@ -972,7 +972,7 @@ class CrossSite(unittest.TestCase):  # issue #19
 class PrepCacheResume(unittest.TestCase):  # issue #22
     def setUp(self):
         self.dir = Path(tempfile.mkdtemp(prefix="oabot-cache-"))
-        (self.dir / "acme-jo-park.md").write_text("# Acme: prep\nCites your Quest Space work.\n")
+        (self.dir / "acme-jo-park.md").write_text("# Acme: prep\nCites your internship.\n")
         self._orig = (researcher.CACHE_DIR, researcher.CACHE_RESUMES)
         researcher.CACHE_DIR, researcher.CACHE_RESUMES = self.dir, self.dir / "resumes.json"
 
@@ -990,10 +990,9 @@ class PrepCacheResume(unittest.TestCase):  # issue #22
         (self.dir / "resumes.json").write_text(json.dumps({"acme-jo-park": researcher.resume_fingerprint()}))
         self.assertTrue(researcher._cached("Acme", ["Jo Park"]).startswith("# Acme: prep"))
 
-    def test_shipped_cache_is_complete(self):
-        real = self._orig[0]
-        recorded = json.loads((real / "resumes.json").read_text())
-        self.assertEqual(sorted(recorded), sorted(p.stem for p in real.glob("*.md")))
+    def test_cache_stays_out_of_git(self):
+        # Cached docs quote the student's resume, so they belong in the git-ignored data folder.
+        self.assertTrue(self._orig[0].is_relative_to(config.DATA))
 
 
 class SmallFixes(unittest.TestCase):  # issue #24

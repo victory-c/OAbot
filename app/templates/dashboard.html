@@ -299,7 +299,7 @@ async function init() {
     const samples = await (await fetch('/api/samples')).json();
     for (const [name, e] of Object.entries(samples)) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn btn--sm'; b.textContent = name.replace(/_/g, ' ').replace(/^judge /, '');
+      b.type = 'button'; b.className = 'btn btn--sm'; b.textContent = name.replace(/_/g, ' ');
       b.onclick = () => { $('subject').value = e.subject; $('body').value = e.body; $('body').focus(); };
       $('samples').appendChild(b);
     }
